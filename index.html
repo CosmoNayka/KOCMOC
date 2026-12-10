@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Космический ИИ</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070a18;--bg2:#0d1230;--glass:rgba(20,26,58,.55);--border:rgba(140,155,255,.22);--text:#eceeff;--muted:#a0a8d8;--a:#7c8cff;--b:#c77dff;--c:#4de1ff;--star:230,235,255;--glow:rgba(124,140,255,.35);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#eef0ff;--bg2:#dfe3ff;--glass:rgba(255,255,255,.7);--border:rgba(74,91,216,.2);--text:#141a40;--muted:#565d8f;--a:#4a5bd8;--b:#9a46e0;--c:#0a9ec4;--star:74,91,216;--glow:rgba(74,91,216,.25)}}
+:root[data-theme="dark"]{--bg:#070a18;--bg2:#0d1230;--glass:rgba(20,26,58,.55);--border:rgba(140,155,255,.22);--text:#eceeff;--muted:#a0a8d8;--a:#7c8cff;--b:#c77dff;--c:#4de1ff;--star:230,235,255;--glow:rgba(124,140,255,.35)}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;color:var(--text);font-family:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.65;background:var(--bg);
+background-image:radial-gradient(60% 50% at 15% 10%,rgba(124,140,255,.22),transparent 70%),radial-gradient(50% 45% at 90% 25%,rgba(199,125,255,.18),transparent 70%),radial-gradient(60% 50% at 50% 100%,rgba(77,225,255,.12),transparent 70%);background-attachment:fixed;overflow-x:hidden}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+main{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:40px 18px 56px}
+header{text-align:center;margin-bottom:28px}
+.orbit{position:relative;width:120px;height:120px;margin:0 auto 18px}
+.planet{position:absolute;inset:28px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff6,transparent 35%),linear-gradient(135deg,var(--a),var(--b) 60%,#2a1b6e);box-shadow:0 0 40px var(--glow),inset -10px -10px 22px rgba(0,0,0,.45)}
+.ring{position:absolute;inset:0;border-radius:50%;border:1px dashed var(--border);animation:spin 18s linear infinite}
+.ring::after{content:"";position:absolute;top:-5px;left:50%;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:var(--c);box-shadow:0 0 14px var(--c)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.tag{display:inline-block;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--c);border:1px solid var(--border);border-radius:999px;padding:4px 12px;margin-bottom:12px;background:var(--glass)}
+h1{font-family:Unbounded,Manrope,system-ui,sans-serif;font-weight:800;font-size:clamp(1.9rem,6vw,3rem);line-height:1.15;margin:0 0 10px;background:linear-gradient(90deg,var(--a),var(--b) 55%,var(--c));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--muted);margin:0 auto;max-width:520px}
+.panel{background:var(--glass);border:1px solid var(--border);border-radius:24px;padding:20px;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 20px 60px -20px var(--glow)}
+.field{position:relative}
+textarea{width:100%;min-height:120px;resize:vertical;background:rgba(0,0,0,.14);color:var(--text);border:1px solid var(--border);border-radius:16px;padding:14px 16px;font:inherit;transition:border-color .2s,box-shadow .2s}
+textarea::placeholder{color:var(--muted);opacity:.8}
+textarea:focus{outline:none;border-color:var(--a);box-shadow:0 0 0 4px var(--glow)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
+.chip{background:transparent;color:var(--muted);border:1px solid var(--border);border-radius:999px;padding:7px 14px;font:inherit;font-size:.85rem;cursor:pointer;transition:all .2s}
+.chip:hover{color:var(--text);border-color:var(--a);transform:translateY(-2px);box-shadow:0 6px 18px -6px var(--glow)}
+.row{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.go{position:relative;overflow:hidden;background:linear-gradient(90deg,var(--a),var(--b));color:#fff;border:0;border-radius:14px;padding:14px 28px;font:inherit;font-weight:700;font-size:1rem;cursor:pointer;box-shadow:0 10px 30px -8px var(--glow);transition:transform .2s,box-shadow .2s}
+.go:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 14px 36px -8px var(--glow)}
+.go:disabled{opacity:.55;cursor:default}
+.hint{color:var(--muted);font-size:.82rem}
+#status{color:var(--muted);font-size:.9rem}
+.ans{margin-top:22px;border-top:1px solid var(--border);padding-top:18px;display:none;animation:rise .5s ease}
+.ans.show{display:block}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.ans-head{display:flex;align-items:center;gap:10px;margin-bottom:10px;font-weight:700;color:var(--c);font-size:.9rem;letter-spacing:.04em}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 12px var(--c)}
+.busy .dot{animation:pulse 1s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.7);opacity:.4}}
+#answer{white-space:pre-wrap;word-wrap:break-word;font-size:1.02rem}
+.err{color:#ff7a7a}
+.key{margin:0 0 18px;border:1px solid var(--border);border-radius:14px;padding:10px 14px;font-size:.9rem}
+.key summary{cursor:pointer;color:var(--muted)}
+.key .krow{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.key select{background:rgba(0,0,0,.14);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:8px 12px;font:inherit;margin-left:8px}
+.key input{flex:1;min-width:200px;background:rgba(0,0,0,.14);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:9px 12px;font:inherit}
+.key input:focus{outline:none;border-color:var(--a)}
+.key .small{background:transparent;color:var(--text);border:1px solid var(--border);border-radius:10px;padding:9px 14px;font:inherit;cursor:pointer}
+.key p{margin:8px 0 0;color:var(--muted);font-size:.8rem}
+footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:26px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas>
+<main>
+<header>
+<div class="orbit"><div class="ring"></div><div class="planet"></div></div>
+<span class="tag">Нейросеть · Астрономия</span>
+<h1>Космический ИИ</h1>
+<p class="sub">Опишите проблему или вопрос про космос — нейросеть, встроенная прямо в сайт, объяснит его простым языком.</p>
+</header>
+<section class="panel">
+<div class="field"><textarea id="q" placeholder="Например: почему на МКС невесомость, если гравитация там почти такая же, как на Земле?"></textarea></div>
+<div class="chips" id="chips"></div>
+<div class="key"><label for="model">🧠 Встроенная нейросеть:</label>
+<select id="model"><option value="Qwen2.5-1.5B-Instruct-q4f16_1-MLC">Быстрая (Qwen 1.5B, ~1 ГБ)</option><option value="Qwen2.5-3B-Instruct-q4f16_1-MLC">Умнее (Qwen 3B, ~2 ГБ)</option></select>
+<p>Модель работает прямо в вашем браузере на видеокарте: ключи и серверы не нужны. При первом запуске она скачается один раз и сохранится в кэше.</p></div>
+<div class="row"><button class="go" id="go">✦ Спросить у космоса</button><span id="status"></span><span class="hint">Ctrl + Enter — отправить</span></div>
+<div class="ans" id="ansbox"><div class="ans-head"><span class="dot"></span><span>Ответ нейросети</span></div><div id="answer"></div></div>
+</section>
+<footer>Нейросеть работает локально в вашем браузере. Маленькая модель может ошибаться, важные факты перепроверяйте</footer>
+</main>
+<script>
+(function(){
+// звёздное небо
+var cv=document.getElementById('sky'),cx=cv.getContext('2d'),W,H,stars=[],shoot=null;
+function rgb(){return getComputedStyle(document.documentElement).getPropertyValue('--star').trim()||'230,235,255';}
+function size(){W=cv.width=innerWidth;H=cv.height=innerHeight;var n=Math.round(W*H/5500);stars=[];for(var i=0;i<n;i++)stars.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.4+.2,p:Math.random()*6.28,s:Math.random()*.02+.005,v:Math.random()*.15+.02});}
+addEventListener('resize',size);size();
+var still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function draw(){var c=rgb();cx.clearRect(0,0,W,H);
+for(var i=0;i<stars.length;i++){var s=stars[i];s.p+=s.s;s.y+=s.v;if(s.y>H){s.y=0;s.x=Math.random()*W;}
+var a=.35+.65*Math.abs(Math.sin(s.p));cx.fillStyle='rgba('+c+','+a.toFixed(2)+')';cx.beginPath();cx.arc(s.x,s.y,s.r,0,6.283);cx.fill();}
+if(!shoot&&Math.random()<.004)shoot={x:Math.random()*W,y:Math.random()*H*.5,l:0};
+if(shoot){var g=cx.createLinearGradient(shoot.x,shoot.y,shoot.x-90,shoot.y-45);g.addColorStop(0,'rgba('+c+',.9)');g.addColorStop(1,'rgba('+c+',0)');cx.strokeStyle=g;cx.lineWidth=1.5;cx.beginPath();cx.moveTo(shoot.x,shoot.y);cx.lineTo(shoot.x-90,shoot.y-45);cx.stroke();shoot.x+=14;shoot.y+=7;shoot.l++;if(shoot.l>50)shoot=null;}
+if(!still)requestAnimationFrame(draw);}
+draw();
+// интерфейс
+var q=document.getElementById('q'),go=document.getElementById('go'),box=document.getElementById('ansbox'),ans=document.getElementById('answer'),st=document.getElementById('status'),chips=document.getElementById('chips'),sel=document.getElementById('model');
+['Как работает чёрная дыра?','Как долететь до Марса и выжить?','Почему Плутон не планета?','Что будет, если упасть на Солнце?'].forEach(function(t){var b=document.createElement('button');b.className='chip';b.textContent=t;b.onclick=function(){q.value=t;q.focus();};chips.appendChild(b);});
+var SYS='Ты — дружелюбный эксперт по астрономии, астрофизике и космонавтике. Всегда отвечай только на русском языке, чётко и по делу: сначала краткий вывод, затем объяснение простыми словами, при необходимости — формулы и цифры. Если вопрос не про космос, вежливо предложи задать космический вопрос. Не используй markdown-разметку. Если не уверен в факте, так и скажи.';
+var LIBS=['https://cdn.jsdelivr.net/npm/@mlc-ai/web-llm@0.2.79/+esm','https://esm.run/@mlc-ai/web-llm'];
+var lib=null,engine=null,loadedId=null;
+async function loadLib(){if(lib)return lib;for(var i=0;i<LIBS.length;i++){try{lib=await import(LIBS[i]);return lib;}catch(e){}}throw {code:'lib'};}
+go.onclick=async function(){
+var text=q.value.trim();if(!text)return;
+go.disabled=true;sel.disabled=true;ans.classList.remove('err');ans.textContent='';box.classList.add('show','busy');st.textContent='';
+try{
+if(!navigator.gpu)throw {code:'gpu'};
+var id=sel.value;
+if(!engine||loadedId!==id){
+ans.textContent='Загружаю библиотеку…';
+var L=await loadLib();
+if(engine){try{await engine.unload();}catch(e){}engine=null;}
+engine=await L.CreateMLCEngine(id,{initProgressCallback:function(p){ans.textContent='Загрузка нейросети: '+Math.round((p.progress||0)*100)+'%\n(это нужно только при первом запуске, потом модель берётся из кэша браузера)';}});
+loadedId=id;ans.textContent='';
+}
+var chunks=await engine.chat.completions.create({messages:[{role:'system',content:SYS},{role:'user',content:text}],stream:true,temperature:0.6,max_tokens:900});
+var out='';
+for await(var c of chunks){var d=c.choices&&c.choices[0]&&c.choices[0].delta&&c.choices[0].delta.content;if(d){out+=d;ans.textContent=out;}}
+if(!out)ans.textContent='Пустой ответ. Попробуйте переформулировать вопрос.';
+}catch(e){
+ans.classList.add('err');engine=null;loadedId=null;
+if(e&&e.code==='gpu')ans.textContent='Ваш браузер не поддерживает WebGPU. Откройте сайт в свежем Chrome или Edge на компьютере (или в Chrome на современном Android).';
+else if(e&&e.code==='lib')ans.textContent='Не удалось загрузить библиотеку нейросети. Проверьте интернет и обновите страницу.';
+else ans.textContent='Не удалось запустить нейросеть. Возможно, не хватило видеопамяти: выберите «Быструю» модель и попробуйте снова.';
+}
+box.classList.remove('busy');go.disabled=false;sel.disabled=false;
+};
+q.addEventListener('keydown',function(e){if((e.ctrlKey||e.metaKey)&&e.key==='Enter')go.click();});
+})();
+</script>
+</body>
+</html>
